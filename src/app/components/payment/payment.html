@@ -1,0 +1,12 @@
+<div *ngIf="pendingData">
+
+  <h3>
+    Total Pending Amount:
+    ₹{{ pendingData.totalPendingAmount }}
+  </h3>
+
+  <button (click)="openRazorpay()">
+    Pay Now
+  </button>
+
+</div>

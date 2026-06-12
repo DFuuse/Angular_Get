@@ -8,6 +8,7 @@ import { CustomerDashboard } from './components/customer-dashboard/customer-dash
 
 import { AuthGuard } from './guards/auth-guard';
 import { RoleGuard } from './guards/role-guard';
+import { Payment } from './components/payment/payment';
 
 export const routes: Routes = [
 
@@ -35,11 +36,16 @@ roles: ['Agent']
 },
 
 {
-path: 'customer-dashboard',
-component: CustomerDashboard,
-canActivate: [AuthGuard, RoleGuard],
-data: {
-roles: ['Customer']
-}
+  path: 'customer-dashboard',
+  component: CustomerDashboard,
+  canActivate: [AuthGuard, RoleGuard],
+
+  data: {
+    roles: ['Customer']
+  },
+
+  children: [
+    {path: 'payment',component: Payment}
+  ]
 }
 ];
