@@ -1,0 +1,141 @@
+<p>agent-dashboard works!</p>
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+
+  <aside class="sidebar">
+
+
+<div class="logo">
+  <h3>Agent Portal</h3>
+</div>
+
+<ul class="menu">
+
+  <li>
+    <a routerLink="/agent-dashboard/customers"
+       routerLinkActive="active">
+      👥 <span>Customers</span>
+    </a>
+  </li>
+
+  <li>
+    <a routerLink="/agent-dashboard/quotes"
+       routerLinkActive="active">
+      📄 <span>Quotes</span>
+    </a>
+  </li>
+
+  <li>
+    <a routerLink="/agent-dashboard/policies"
+       routerLinkActive="active">
+      📝 <span>Policies</span>
+    </a>
+  </li>
+
+  <li>
+    <a routerLink="/agent-dashboard/premiums"
+       routerLinkActive="active">
+      💰 <span>Premiums</span>
+    </a>
+  </li>
+
+  <li>
+    <a routerLink="/agent-dashboard/claims"
+       routerLinkActive="active">
+      ⚠ <span>Claims</span>
+    </a>
+  </li>
+
+  <li>
+    <a routerLink="/agent-dashboard/documents"
+       routerLinkActive="active">
+      📁 <span>Documents</span>
+    </a>
+  </li>
+
+  <li>
+    <a routerLink="/agent-dashboard/commission"
+       routerLinkActive="active">
+      💵 <span>Commission</span>
+    </a>
+  </li>
+
+  <li>
+    <a routerLink="/agent-dashboard/profile"
+       routerLinkActive="active">
+      👤 <span>Profile</span>
+    </a>
+  </li>
+
+</ul>
+
+
+  </aside>
+
+  <!-- Main Content -->
+
+  <div class="main-content">
+
+
+<!-- Navbar -->
+<header class="navbar">
+
+  <h4>Agent Dashboard</h4>
+
+  <div class="profile-section">
+
+    <span class="user-name">
+      Welcome Agent
+    </span>
+
+    <button class="profile-btn"
+            routerLink="/agent-dashboard/profile">
+      Profile
+    </button>
+
+    <button
+      type="button"
+      class="logout-btn"
+      (click)="logout()">
+      Logout
+    </button>
+
+  </div>
+
+</header>
+
+<!-- Summary Cards -->
+<div class="dashboard-cards">
+
+  <div class="card">
+    <h5>Total Customers</h5>
+    <h2>25</h2>
+  </div>
+
+  <div class="card">
+    <h5>Pending Quotes</h5>
+    <h2>14</h2>
+  </div>
+
+  <div class="card">
+    <h5>Active Policies</h5>
+    <h2>48</h2>
+  </div>
+
+  <div class="card">
+    <h5>Monthly Commission</h5>
+    <h2>₹52,000</h2>
+  </div>
+
+</div>
+
+<!-- Routed Components -->
+<div class="page-content">
+  <router-outlet></router-outlet>
+</div>
+```
+
+  </div>
+
+</div>

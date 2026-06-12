@@ -1,0 +1,76 @@
+<div class="login-container">
+
+  <div class="left-panel">
+    <div class="content">
+
+      <h1>Insurance Management System</h1>
+
+      <p>
+        Manage policies, claims, agents and customers
+        through a secure centralized platform.
+      </p>
+
+      <div class="features">
+        <div>✓ Policy Management</div>
+        <div>✓ Claim Processing</div>
+        <div>✓ Customer Services</div>
+        <div>✓ Agent Operations</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="right-panel">
+
+   <div class="login-card">
+
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Welcome Back</h2>
+    <p class="text-muted">
+      Sign in to continue
+    </p>
+  </div>
+
+  <form (ngSubmit)="login()">
+
+    <div class="mb-3">
+      <label class="form-label">
+        Email Address
+      </label>
+
+      <input
+        type="email"
+        class="form-control"
+        [(ngModel)]="email"
+        name="email"
+        placeholder="Enter your email">
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label">
+        Password
+      </label>
+
+      <input
+        type="password"
+        class="form-control"
+        [(ngModel)]="password"
+        name="password"
+        placeholder="Enter your password">
+    </div>
+
+    <button
+      class="btn btn-primary w-100"
+      type="submit">
+
+      Sign In
+
+    </button>
+
+  </form>
+
+</div>
+
+  </div>
+
+</div>
