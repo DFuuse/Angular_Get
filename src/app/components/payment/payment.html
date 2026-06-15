@@ -5,8 +5,94 @@
     ₹{{ pendingData.totalPendingAmount }}
   </h3>
 
-  <button (click)="openRazorpay()">
-    Pay Now
+  <button
+    class="btn btn-primary me-2"
+    (click)="processPremiumPayment()"
+    [disabled]="pendingData.totalPendingAmount <= 0">
+    Pay Premium
   </button>
 
+  <hr>
+
+  <h4>Pending Schedules</h4>
+
+<table
+  class="table table-bordered"
+  *ngIf="pendingData.schedules?.length > 0; else noPending">
+
+  <thead>
+    <tr>
+      <!-- <th>Schedule Id</th> -->
+      <th>Installment No</th>
+      <th>Premium Amount</th>
+      <th>Due Date</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let schedule of pendingData.schedules">
+      <!-- <td>{{ schedule.scheduleId }}</td> -->
+      <td>{{ schedule.installmentNo }}</td>
+      <td>₹{{ schedule.premiumAmount }}</td>
+      <td>{{ schedule.dueDate | date:'dd-MM-yyyy' }}</td>
+    </tr>
+  </tbody>
+
+</table>
+
+<ng-template #noPending>
+  <div class="alert alert-success">
+    You have no pending premium schedules.
+  </div>
+</ng-template>
+
+
+</div>
+<div *ngIf="onboardingData">
+
+  <button
+    class="btn btn-success"
+    (click)="processOnboardingPayment()">
+    Pay Onboarding ₹{{ onboardingData.amount | number }}
+  </button>
+
+
+</div>
+
+<hr>
+
+<h3>Transaction History</h3>
+
+<table class="table table-bordered" *ngIf="transactions.length > 0">
+
+  <thead>
+    <tr>
+      <th>Payment Id</th>
+      <th>Policy Id</th>
+      <th>Amount</th>
+      <th>Payment Type</th>
+      <th>Payment Mode</th>
+      <th>Status</th>
+      <th>Transaction No</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let t of transactions">
+      <td>{{ t.paymentId }}</td>
+      <td>{{ t.policyId }}</td>
+      <td>₹{{ t.amount }}</td>
+      <td>{{ t.paymentType }}</td>
+      <td>{{ t.paymentMode }}</td>
+      <td>{{ t.status }}</td>
+      <td>{{ t.transactionNumber }}</td>
+      <td>{{ t.paymentDate | date:'dd-MM-yyyy HH:mm' }}</td>
+    </tr>
+  </tbody>
+
+</table>
+
+<div *ngIf="transactions.length === 0" class="alert alert-info">
+  No transactions found.
 </div>

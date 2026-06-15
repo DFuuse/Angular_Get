@@ -1,0 +1,86 @@
+<div class="container">
+
+  <h2>Premium Schedule</h2>
+
+  <ul class="nav nav-tabs mb-3">
+
+    <li class="nav-item">
+      <a class="nav-link"
+         [class.active]="activeTab === 'all'"
+         (click)="showAll()">
+        All Schedules
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link"
+         [class.active]="activeTab === 'pending'"
+         (click)="showPending()">
+        Pending Schedules
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link"
+         [class.active]="activeTab === 'upcoming'"
+         (click)="showUpcoming()">
+        Upcoming Schedules
+      </a>
+    </li>
+
+  </ul>
+
+  <table class="table table-bordered">
+
+    <thead>
+      <tr>
+        <th>Installment No</th>
+        <th>Premium Amount</th>
+        <th>Due Date</th>
+        <th>Policy Number</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let item of (
+          activeTab === 'all'
+            ? schedules
+            : activeTab === 'pending'
+            ? pendingSchedules
+            : upcomingSchedules
+        )">
+
+        <td>{{ item.installmentNo }}</td>
+
+        <td>₹{{ item.premiumAmount | number }}</td>
+
+        <td>{{ item.dueDate | date:'dd-MM-yyyy' }}</td>
+
+        <td>{{ item.policyNumber }}</td>
+
+        <td>
+          <span class="badge"
+                [ngClass]="item.isPaid ? 'bg-success' : 'bg-danger'">
+            {{ item.isPaid ? 'Paid' : 'Pending' }}
+          </span>
+        </td>
+
+      </tr>
+
+      <tr *ngIf="
+          (activeTab === 'all' && schedules.length === 0) ||
+          (activeTab === 'pending' && pendingSchedules.length === 0) ||
+          (activeTab === 'upcoming' && upcomingSchedules.length === 0)
+        ">
+        <td colspan="5" class="text-center">
+          No records found
+        </td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

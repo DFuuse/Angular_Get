@@ -1,0 +1,31 @@
+<h2>Customers</h2>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Customer Id</th>
+      <th>Customer Code</th>
+      <th>Name</th>
+      <th>Mobile</th>
+      <th>Email</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let c of customers">
+      <td>{{ c.customerId }}</td>
+      <td>{{ c.customerCode }}</td>
+      <td>{{ c.firstName }} {{ c.lastName }}</td>
+      <td>{{ c.mobileNumber }}</td>
+      <td>{{ c.email }}</td>
+      <td>
+        <button
+          class="btn btn-primary btn-sm"
+          (click)="viewSchedules(c.customerId)">
+          View Schedules
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,89 @@
+<div class="container mt-4">
+
+  <div class="card shadow-sm">
+
+    <div class="card-header">
+      <h3 class="mb-0">Customer Premium Schedules</h3>
+    </div>
+
+    <div class="card-body">
+
+      <table class="table table-striped table-hover">
+
+        <thead class="table-dark">
+          <tr>
+            <!-- <th>Schedule ID</th> -->
+            <th>Policy Number</th>
+            <th>Installment No</th>
+            <th>Premium Amount</th>
+            <th>Due Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let s of schedules">
+
+            <!-- <td>{{ s.scheduleId }}</td> -->
+            <td>{{ s.policyNumber }}</td>
+            <td>{{ s.installmentNo }}</td>
+            <td>₹ {{ s.premiumAmount }}</td>
+            <td>{{ s.dueDate | date:'dd-MMM-yyyy' }}</td>
+
+            <td>
+  <span
+    class="badge bg-success"
+    *ngIf="s.isPaid">
+    Paid
+  </span>
+
+  <span
+    class="badge bg-warning text-dark"
+    *ngIf="!s.isPaid">
+    Pending
+  </span>
+</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+
+  <button
+    class="btn btn-outline-primary"
+    (click)="previousPage()"
+    [disabled]="currentPage === 1">
+
+    Previous
+
+  </button>
+
+  <span class="fw-bold">
+    Page {{ currentPage }} of {{ totalPages }}
+  </span>
+
+  <button
+    class="btn btn-outline-primary"
+    (click)="nextPage()"
+    [disabled]="currentPage === totalPages">
+
+    Next
+
+  </button>
+
+</div>
+
+      <div
+        *ngIf="schedules.length === 0"
+        class="alert alert-info">
+        No schedules found.
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
